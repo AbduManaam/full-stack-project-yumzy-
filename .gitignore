@@ -1,0 +1,22 @@
+# Secrets — never commit
+.env
+.env.prod
+
+# Backups
+backups/
+
+# Go
+*.exe
+*.out
+server.exe
+
+# Node
+node_modules/
+dist/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/

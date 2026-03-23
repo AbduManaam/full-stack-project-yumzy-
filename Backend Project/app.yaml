@@ -1,0 +1,52 @@
+server:
+  host: "0.0.0.0"   # Bind all interfaces (required for Docker). Use 127.0.0.1 for local-only.
+  port: 8080
+
+environment: "development"
+
+# Override in Docker: SERVER_HOST=0.0.0.0 DATABASE_HOST=postgres CORS_ALLOWED_ORIGINS=...
+
+database:
+  host: "localhost"  # Use DATABASE_HOST=postgres in Docker
+  port: 5432
+  user: "postgres"
+  password: "change_via_env"
+  dbname: "Backend"
+  sslmode: "disable"
+
+jwt:
+  access_secret: "change_via_env"
+  refresh_secret: "change_via_env"
+  #  access_secret: "Accesssecretjwtkey"
+  # refresh_secret: "Refreshsecretjwtkey"
+  access_expiry: 900 # 15min
+  refresh_expiry: 604800 # 7 days
+
+
+smtp:
+  host: smtp.gmail.com
+  port: 587
+  username: "change_via_env"
+  password: "change_via_env"
+  from: "change_via_env"
+  
+  # username : abdumanaam01@gmail.com
+  # password: jldwjdvvglvutufy
+  # from: "YUMZY <abdumanaam01@gmail.com>"
+
+cloudinary:
+cloud_name: "change_via_env"
+api_key: "change_via_env"
+api_secret: "change_via_env"
+  # cloud_name: "ddovgqbsc"
+  # api_key: "112882585682358"
+  # api_secret: "8do0A3Wgcj-IpswLwmVDuLevFUc"
+
+cors:
+  allowed_origins: "http://localhost:5173,http://localhost:5175,http://localhost:3000,http://127.0.0.1:5173,http://127.0.0.1:5175"
+
+# Base URL for email links (verify, reset). Override with BASE_URL in Docker.
+base_url: "http://localhost:8080"
+
+log:
+  level: "info"
