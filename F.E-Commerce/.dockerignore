@@ -1,8 +1,19 @@
-.git
-node_modules
-dist
+# Never copy — reinstalled inside container
+node_modules/
+# Build output — rebuilt inside container
+dist/
+.vite/
+# Secrets
 .env
 .env.*
-*.md
-Dockerfile
-.dockerignore
+# IDE
+.vscode/
+.idea/
+# Git
+.git/
+.gitignore
+# Logs
+*.log
+# IMPORTANT: Do NOT add nginx.conf here
+# Dockerfile copies nginx.conf into the image
+# If you ignore it, the copy will fail

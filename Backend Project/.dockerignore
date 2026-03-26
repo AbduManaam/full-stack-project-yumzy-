@@ -1,6 +1,28 @@
-.git
+# Go artifacts
+*.exe
+*.test
+*.out
+vendor/
+
+# Secrets
 .env
 .env.*
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# Git
+.git/
+.gitignore
+
+# Logs
+*.log
+
+# Docs
 *.md
-Dockerfile
-.dockerignore
+
+# Docker files
+Dockerfile*
+docker-compose*

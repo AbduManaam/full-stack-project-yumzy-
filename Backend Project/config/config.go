@@ -129,6 +129,26 @@ func applyEnvOverrides(cfg *AppConfig) {
 	if v := os.Getenv("BASE_URL"); v != "" {
 		cfg.BaseURL = strings.TrimSuffix(v, "/")
 	}
+	 if v := os.Getenv("APP_ENV"); v != "" { cfg.Environment = v }
+
+    // JWT secrets
+    if v := os.Getenv("JWT_ACCESS_SECRET"); v != "" { cfg.JWT.AccessSecret = v }
+    if v := os.Getenv("JWT_REFRESH_SECRET"); v != "" { cfg.JWT.RefreshSecret = v }
+
+    // SMTP
+    if v := os.Getenv("SMTP_HOST"); v != "" { cfg.SMTP.Host = v }
+    if v := os.Getenv("SMTP_PORT"); v != "" {
+        if p, err := strconv.Atoi(v); err == nil { cfg.SMTP.Port = p }
+    }
+    if v := os.Getenv("SMTP_USERNAME"); v != "" { cfg.SMTP.Username = v }
+    if v := os.Getenv("SMTP_PASSWORD"); v != "" { cfg.SMTP.Password = v }
+    if v := os.Getenv("SMTP_FROM"); v != "" { cfg.SMTP.From = v }
+
+    // Cloudinary
+    if v := os.Getenv("CLOUDINARY_CLOUD_NAME"); v != "" { cfg.Cloudinary.CloudName = v }
+    if v := os.Getenv("CLOUDINARY_API_KEY"); v != "" { cfg.Cloudinary.APIKey = v }
+    if v := os.Getenv("CLOUDINARY_API_SECRET"); v != "" { cfg.Cloudinary.APISecret = v }
+
 }
 
 func (c *AppConfig) validate() error {
