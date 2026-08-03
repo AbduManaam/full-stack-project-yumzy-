@@ -70,7 +70,7 @@ const Menu = () => {
   useEffect(() => {
     const fetchCategories = async () => {
       try {
-        const apiBase = import.meta.env.VITE_API_URL || "http://localhost:8080";
+        const apiBase = import.meta.env.VITE_API_URL || "http://localhost:8081";
         const res = await fetch(`${apiBase}/categories/`);
         const data = await res.json();
         setCategories(data); // [{ID: 13, Name: "Curry"}, ...]

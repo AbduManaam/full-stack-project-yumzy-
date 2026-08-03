@@ -12,10 +12,10 @@ func AutoMigrate(db *gorm.DB) {
 	&domain.User{},
 	&domain.Product{},
 	&domain.Category{},
-	&domain.Address{},        // user addresses
-	&domain.OrderAddress{},   // 🔥 REQUIRED
+	&domain.Address{},      
+	&domain.OrderAddress{}, 
 	&domain.Order{},
-	&domain.OrderItem{},      // 🔥 REQUIRED
+	&domain.OrderItem{},    
 	&domain.CartItem{},
 	&domain.WishlistItem{},
 	&domain.Payment{},

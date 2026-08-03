@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 // Environment configuration - VITE_API_URL works in all modes (build-time)
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8080';
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8081';
 const config = {
   API_URL,
   TIMEOUT: 30000,

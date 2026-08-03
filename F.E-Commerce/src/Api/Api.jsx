@@ -1,6 +1,6 @@
 import axios from "axios";
 
-const API_BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:8080";
+const API_BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:8081";
 
 const goApi = axios.create({
   baseURL: API_BASE_URL,
@@ -36,7 +36,7 @@ goApi.interceptors.response.use(
       originalRequest?.url?.includes("/auth/reset-password");
 
     if (isAuthEndpoint) {
-      return Promise.reject(error); 
+      return Promise.reject(error);
     }
 
     if (error.response?.status === 401 && !originalRequest._retry) {

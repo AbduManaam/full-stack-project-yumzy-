@@ -9,7 +9,7 @@ import (
 )
 
 var smtpCfg config.SMTPConfig
-var baseURL = "http://localhost:8080" // For email links; override via SetBaseURL
+var baseURL = "http://localhost:8081" // For email links; override via SetBaseURL
 
 func Init(cfg config.SMTPConfig) {
 	smtpCfg = cfg

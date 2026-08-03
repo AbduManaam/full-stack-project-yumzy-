@@ -5,9 +5,13 @@ import (
 	"backend/config"
 	"backend/utils/logging"
 	"os"
+
+	"github.com/joho/godotenv"
 )
 
 func main() {
+	// Load .env file if it exists
+	_ = godotenv.Load()
 
 	env := os.Getenv("APP_ENV")
 	if env == "" {

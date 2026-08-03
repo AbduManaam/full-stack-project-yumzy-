@@ -25,9 +25,9 @@ WORKDIR /app
 COPY --from=builder /app/server .
 COPY --from=builder /app/app.yaml .
 
-EXPOSE 8080
+EXPOSE 8081
 
 HEALTHCHECK --interval=30s --timeout=10s --start-period=40s --retries=3 \
-    CMD wget -qO- http://127.0.0.1:8080/health || exit 1
+    CMD wget -qO- http://127.0.0.1:8081/health || exit 1
 
 CMD ["./server"]

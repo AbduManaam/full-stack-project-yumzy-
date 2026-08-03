@@ -3,7 +3,7 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --frozen-lockfile
 COPY . .
-ARG VITE_API_URL=http://localhost:8080
+ARG VITE_API_URL=http://localhost:8081
 ENV VITE_API_URL=$VITE_API_URL
 RUN npm run build
 
