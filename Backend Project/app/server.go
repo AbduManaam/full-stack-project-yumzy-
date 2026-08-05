@@ -52,7 +52,17 @@ func NewServer(cfg *config.AppConfig) (*Server, func() error) {
 	app.Use(middleware.RequestLogger())
 
 	app.Get("/health", func(c *fiber.Ctx) error {
-		return c.JSON(fiber.Map{"status": "ok"})
+		return c.JSON(fiber.Map{
+			"service": "yumzy-backend",
+			"status":  "ok",
+		})
+	})
+
+	app.Get("/api/health", func(c *fiber.Ctx) error {
+		return c.JSON(fiber.Map{
+			"service": "yumzy-backend",
+			"status":  "ok",
+		})
 	})
 
 	app.Get("/favicon.ico", func(c *fiber.Ctx) error {

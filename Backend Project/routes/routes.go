@@ -43,8 +43,15 @@ func SetUpRoutes(app *fiber.App, deps *Dependencies) {
 
 	app.Get("/health", func(c *fiber.Ctx) error {
 		return c.JSON(fiber.Map{
+			"service": "yumzy-backend",
 			"status":  "ok",
-			"service": "backend",
+		})
+	})
+
+	app.Get("/api/health", func(c *fiber.Ctx) error {
+		return c.JSON(fiber.Map{
+			"service": "yumzy-backend",
+			"status":  "ok",
 		})
 	})
 

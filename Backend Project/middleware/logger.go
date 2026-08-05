@@ -10,6 +10,7 @@ import (
 
 var skipPaths = map[string]bool{
 	"/health":      true,
+	"/api/health":  true,
 	"/favicon.ico": true,
 	"/test-cors":   true,
 }
