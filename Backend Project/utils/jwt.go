@@ -23,6 +23,7 @@ func GenerateAccessToken(userID uint, role, accessSecret string, accessExpiry ti
 		UserID: userID,
 		Role:   role,
 		RegisteredClaims: jwt.RegisteredClaims{
+			Subject:   fmt.Sprintf("%d", userID),
 			IssuedAt:  jwt.NewNumericDate(now),
 			ExpiresAt: jwt.NewNumericDate(now.Add(accessExpiry)),
 		},
